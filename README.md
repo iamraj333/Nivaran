@@ -124,9 +124,9 @@ npm install
 Create a `.env` file inside the server directory:
 
 ```env
-PORT=5000
+PORT=port_number
 CLIENT_URL=client_url
-MONGO_URI=your_mongodb_connection_string
+MONGO_URL=your_mongodb_connection_string
 JWT_SECRET=your_jwt_secret
 ENV_NODE=development or production according level
 
@@ -164,7 +164,7 @@ npm run dev
 
 ---
 
-## Admin Credentials
+## Demo Credentials
 
 The following test accounts can be used to access different user roles in Nivaran.
 
@@ -172,6 +172,56 @@ The following test accounts can be used to access different user roles in Nivara
 | ------------ | ----------------------- | -------------------------- |
 | User         | jay@gmail.com           | 123456                     |
 | Admin        | admin@nivaran.com       | admin777@nivaran           |
+
+
+---
+
+## Authentication & Access Control
+
+Nivaran implements role-based authentication for Users and Admins.
+
+- Users can register and log in using their email and password.
+- Passwords are hashed using bcryptjs before being stored in MongoDB.
+- Admin authentication uses credentials configured through environment variables.
+- JWT is used for authentication with HTTP-only cookies.
+- Authentication middleware protects routes based on the authenticated user's role.
+- Login sessions expire after one day.
+
+### Admin Configuration
+
+Admin credentials are configured through `ADMIN_EMAIL` and `ADMIN_PASSWORD` environment variables. No separate admin registration is required.
+
+---
+
+## Database Setup
+
+Nivaran uses MongoDB Atlas and Mongoose for database management.
+
+### Database Models
+
+**1. User Collection**
+- name
+- email (unique)
+- password (bcrypt hashed)
+- createdAt
+- updatedAt
+
+**2. Ticket Collection**
+- title
+- description
+- priority (Low, Medium, High)
+- status (Open, In Progress, Resolved)
+- user (reference to User collection)
+- createdAt
+- updatedAt
+
+### Database Configuration
+
+1. Create a MongoDB Atlas account and cluster.
+2. Get your MongoDB connection string.
+3. Configure `MONGO_URL` in the server environment variables.
+4. Start the backend server.
+5. Mongoose automatically creates collections when documents are first inserted.
 
 ---
 
